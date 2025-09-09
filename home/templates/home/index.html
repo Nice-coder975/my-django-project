@@ -1,0 +1,94 @@
+{% load static %} 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart City</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .header-content {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.4s ease;
+}
+
+/* Jab pura header-content pe hover ho tab zoom */
+.header-content:hover {
+    transform: translateY(-50%) scale(1.05); /* Zoom by 5% */
+    cursor: pointer;
+}
+.header-content h1,
+.header-content h3,
+.header-content p {
+    transition: transform 0.3s ease;
+}
+
+.header-content h1:hover,
+.header-content h3:hover,
+.header-content p:hover {
+    transform: scale(1.1);    /* Slightly bigger on hover */
+    cursor: pointer;
+}
+.header-content {
+    transition: transform 0.4s ease;
+}
+.header-content:hover {
+    transform: translateY(-50%) scale(1.05);
+}
+
+
+
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-content">
+
+   
+    <h1>Welcome to Smart City Lucknow</h1>
+    <h3>Lucknow -  " the city of nawab's "</h3>
+    <p>“Making Cities Smarter, Greener & Connected”</p>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'tourist_places' %}">Tourist Places</a>
+        <a href="{% url 'transport_section' %}">Transport</a>
+        
+      <a href="{% url 'places_list' %}">View All Hotels and Malls</a>
+
+        
+
+        <a href="{% url 'complaint_list' %}">Complaints</a>
+         <a href="{% url 'college_section' %}">Colleges & Hospitals</a>
+
+
+        <a href="{% url 'about_page' %}">About Us</a>
+
+        
+    </nav>
+     </div>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <h3>Emergency Contacts</h3>
+    <ul>
+        <li>Police: 100</li>
+        <li>Fire: 101</li>
+        <li>Ambulance: 102</li>
+        <li>Municipal: 103</li>
+    </ul>
+    <p>© 2025 Smart City Portal</p>
+</footer>
+
+</body>
+</html>

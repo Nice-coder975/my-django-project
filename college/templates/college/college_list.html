@@ -1,0 +1,185 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Colleges & Hospitals</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+       
+    <style>
+      
+     body {
+    margin: 0;
+    padding: 0;
+    background: url("{% static 'places/mainnn.png' %}") no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Overlay to soften background image */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255, 255, 255, 0.85); 
+    z-index: -1;
+}
+
+h1 {
+    text-align: center;
+    color: #0d6efd;
+    font-size: 3rem;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+}
+
+.container {
+    padding: 30px 15px;
+}
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* space between cards */
+    justify-content: center;
+}
+
+.col {
+    flex: 1 1 calc(33.33% - 20px); /* 3 cards in a row */
+    max-width: calc(33.33% - 20px);
+}
+@media (max-width: 992px) {
+    .col {
+        flex: 1 1 calc(50% - 20px); /* 2 cards per row on tablets */
+        max-width: calc(50% - 20px);
+    }
+}
+
+@media (max-width: 600px) {
+    .col {
+        flex: 1 1 100%; /* 1 card per row on mobiles */
+        max-width: 100%;
+    }
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+}
+
+.card:hover {
+    background-color: #e9f7f8;   /* ✅ Light mint/blue background on hover */
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+
+.card:hover * {
+    font-weight: bold;
+    color: #0d6efd;  /* ✅ Optional: Make text blue when hovered */
+}
+
+.card-img-top {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+    text-align: center;
+}
+
+.card-body h5 {
+    color: black;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.card-body p {
+    color: #444;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.home-button {
+    display: inline-block;
+    background-color: #121416;
+    color: #fff;
+    padding: 12px 25px;
+    margin: 40px auto;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.home-button:hover {
+    background-color: #0a58ca;
+    transform: scale(1.08);
+    cursor: pointer;
+}
+
+  
+    </style>
+</head>
+<body>
+
+    <h1>Colleges</h1>
+    <div class="container">
+        <div class="row">
+            {% for college in colleges %}
+            <div class="col">
+                <div class="card">
+                    {% if college.image %}
+                    <img src="{{ college.image.url }}" class="card-img-top" alt="{{ college.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5>{{ college.name }}</h5>
+                        <p>{{ college.city }}, {{ college.state }}</p>
+                        <p>{{ college.type }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No colleges available.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h1>Hospitals</h1>
+    <div class="container">
+        <div class="row">
+            {% for hospital in hospitals %}
+            <div class="col">
+                <div class="card">
+                    {% if hospital.image %}
+                    <img src="{{ hospital.image.url }}" class="card-img-top" alt="{{ hospital.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5>{{ hospital.name }}</h5>
+                        <p>{{ hospital.city }}, {{ hospital.state }}</p>
+                        <p>{{ hospital.type }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No hospitals available.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <a href="{% url 'home' %}" class="home-button">🏠 Go to Home</a>
+
+</body>
+</html>

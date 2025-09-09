@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+         .home-button {
+    display: inline-block;
+    background-color: #121416;     /* Bootstrap Blue */
+    color: #fff;
+    padding: 12px 25px;
+    margin: 30px auto;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.home-button:hover {
+    background-color: #0a58ca;
+    transform: scale(1.05);
+    cursor: pointer;
+}
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="max-w-2xl mx-auto mt-10 p-6 bg-white rounded-xl shadow-md">
+        <h1 class="text-3xl font-bold text-center text-indigo-600 mb-6">Complaints</h1>
+
+        <div class="flex justify-end mb-4">
+            <a href="{% url 'complaint_create' %}" 
+               class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">+ New Complaint</a>
+        </div>
+
+        <ul class="space-y-4">
+            {% for complaint in complaints %}
+                <li class="p-4 bg-gray-50 rounded-lg shadow flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                    <div>
+                        <h2 class="font-semibold text-lg text-gray-800">{{ complaint.name }}</h2>
+                        <p class="text-gray-600">{{ complaint.description }}</p>
+                    </div>
+                    <div class="mt-2 sm:mt-0 flex space-x-2">
+                        <a href="{% url 'complaint_update' complaint.pk %}" 
+                           class="text-blue-600 hover:underline">Edit</a>
+                        <span class="text-gray-400">|</span>
+                        <a href="{% url 'complaint_delete' complaint.pk %}" 
+                           class="text-red-600 hover:underline">Delete</a>
+                    </div>
+                </li>
+            {% empty %}
+                <li class="text-center text-gray-500">No complaints yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+ <a href="{% url 'home' %}" class="home-button">🏠 Go to Home</a>
+</body>
+</html>

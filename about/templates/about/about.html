@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Lucknow Smart City</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        .hero {
+            background: url("{% static 'tourist/mainnn.png' %}") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            text-shadow: 2px 2px 8px black;
+             height: 100vh;      /* Full viewport height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+        }
+
+     .hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.3);  /* semi-transparent black */
+}
+
+       
+
+        .section {
+            padding: 50px 20px;
+        }
+        .section:nth-child(even) {
+            background-color: #f0f8ff;
+        }
+        .section h2 {
+            color: #0d6efd;
+            margin-bottom: 20px;
+        }
+        .footer {
+            background-color: #0d6efd;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+         .home-button {
+    display: inline-block;
+    background-color: #121416;     /* Bootstrap Blue */
+    color: #fff;
+    padding: 12px 25px;
+    margin: 30px auto;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.home-button:hover {
+    background-color: #0a58ca;
+    transform: scale(1.05);
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>About Lucknow Smart City</h1>
+        <p>Blending Tradition with Innovation</p>
+    </div>
+
+    <!-- Scrollable Content -->
+    <div class="section container">
+        <h2>Introduction</h2>
+        <p>
+            Lucknow, the City of Nawabs, is a unique blend of ancient tradition and modern infrastructure. As one of the fastest developing smart cities in India, Lucknow Smart City project is focused on sustainable development, smart governance, and integrated urban management.
+        </p>
+        <p>
+            The city is rapidly evolving with improved public transportation, smart waste management, e-governance initiatives, and citizen-centric digital platforms.
+        </p>
+    </div>
+
+    <div class="section container">
+        <h2>Vision of Smart City</h2>
+        <p>
+            Our vision is to create a sustainable, technology-driven urban environment where every citizen enjoys a better quality of life. 
+            The project emphasizes modern facilities while preserving the rich cultural heritage of the city.
+        </p>
+        <p>
+            Infrastructure upgrades include smart roads, LED street lights, Wi-Fi hotspots, and intelligent traffic management systems.
+        </p>
+    </div>
+
+    <div class="section container">
+        <h2>Major Achievements</h2>
+        <ul>
+            <li>Revamp of Hazratganj and other heritage areas</li>
+            <li>Gomti Riverfront Development</li>
+            <li>Introduction of E-buses and smart transportation</li>
+            <li>Online citizen services portal</li>
+            <li>Deployment of surveillance and security systems</li>
+        </ul>
+    </div>
+
+    <div class="section container">
+        <h2>Why Lucknow?</h2>
+        <p>
+            With a history rooted in culture and a future driven by innovation, Lucknow is one of the most attractive urban destinations in India. 
+            Smart education initiatives, modern healthcare facilities, startup-friendly environments, and urban greenery projects make Lucknow a true blend of tradition and technology.
+        </p>
+        <p>
+            Every citizen is at the heart of this transformation, actively participating in making Lucknow a global model of a smart and livable city.
+        </p>
+         <!-- <a href="{% url 'home' %}" class="home-button">🏠 Go to Home</a> -->
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 Lucknow Smart City | Powered by Smart Initiatives
+        
+    </div>
+ 
+
+</body>
+</html>

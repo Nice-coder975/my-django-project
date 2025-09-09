@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tourist Places</title>
+     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+     <style>
+        .div {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; /* 3 Equal Rows */
+            height: 300px;
+            border: 2px solid black;
+            width: 1200px;
+            
+        }
+        .item {
+            border: 1px solid red;
+            text-align: center;
+            padding: 20px;
+            margin-top: 10px;
+            height: 300px;
+        }
+     </style>
+</head>
+<body style="text-align: center;">
+    <h1 style="background-color: #7c9dbd;font-size: 40px" >Popular Tourist Places of the Lucknow</h1>
+    <ul style="font-size: 25px;">
+        
+         <h2>City Park</h2>
+            <div class="div" >
+                
+                <img class=".item" src="{% static 'images/ambed.jpeg' %}" alt="" >
+
+                 <img class=".item" src="{% static 'images/janes.jpeg' %}" alt="" >
+
+                  <img class=".item" src="{% static 'images/ambed.jpeg' %}" alt="" >
+            </div>
+                
+
+         
+         
+        
+        <li style="margin-bottom: 100px;">Museum</li>
+        <li style="margin-bottom: 100px;">Lake View</li>
+        <li style="margin-bottom: 100px;">Metro Walk</li>
+    </ul>
+    <a href="{% url 'complaint_list' %}" style="margin-right: 40px; font-size: 20px; 
+; " >Back to Home </a>
+</body>
+</html>
+
+<a href="{% url 'tourist_places' %} "style="font-size : 20px">Tourist Places</a>
+
+<img src="./image/ambed.jpeg" alt="">

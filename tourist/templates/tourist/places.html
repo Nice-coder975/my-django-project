@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tourist Places</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+       
+
+    <style>
+     body {
+    margin: 0;
+    padding: 0;
+    /* background: url("{% static 'tourist/new.png' %}") no-repeat center center fixed; */
+     background: url("{% static 'tourist/mainnn.png' %}");
+    background-size: cover;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+}
+
+/* Overlay to make the image VERY light */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255, 255, 255,0.8); /* ✅ 85% white layer → only light texture visible */
+    z-index: -1;
+}
+
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #0d6efd;
+            display: inline-block;
+            padding-bottom: 5px;
+            color: #0d6efd;
+        }
+
+        .component {
+    background-color: #ffffff;      /* Normal background white */
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform ;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.component:hover {
+    transform: translateY(-5px);
+    background-color: 	mintcream;  
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+.component:hover * {
+    font-weight: bold;
+}
+
+.component h5 {
+    margin-top: 0;
+    color: #333;
+}
+  
+
+.component p {
+    color: #555;
+}
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+         .home-button {
+    display: inline-block;
+    background-color: #121416;     /* Bootstrap Blue */
+    color: #fff;
+    padding: 12px 25px;
+    margin: 30px auto;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.home-button:hover {
+    background-color: #0a58ca;
+    transform: scale(1.05);
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+
+        <h1 class="text-center text-primary mb-5">Tourist Places</h1>
+
+        <!-- Parks Section -->
+        <!-- <h2 class="section-title">Famous Parks</h2> -->
+        <div class="row">
+            {% for park in parks %}
+            <div class="col-md-4 mb-4 ">
+                <div class="card shadow-sm h-100 component">
+                    <img src="{{ park.image.url }}" class="card-img-top" alt="{{ park.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ park.name }}</h5>
+                        <p class="card-text text-muted">{{ park.location }}</p>
+                        <p class="card-text">₹{{ park.fare }}</p>
+                        <p class="card-text">{{ park.description|truncatewords:20 }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No parks available.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Railway Stations Section -->
+        <!-- <h2 class="section-title">Museum</h2> -->
+        <div class="row">
+            {% for station in stations %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100 component">
+                    <img src="{{ station.image.url }}" class="card-img-top" alt="{{ station.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ station.name }}</h5>
+                        <p class="card-text text-muted">{{ station.location }}</p>
+                        <p class="card-text">{{ station.description|truncatewords:20 }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No tourist place available.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+    <a href="{% url 'home' %}" class="home-button">🏠 Go to Home</a>
+
+    <!-- Bootstrap JS (Optional, for components) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    
+</body>
+</html>
